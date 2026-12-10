@@ -42,7 +42,7 @@ class KDSME_VIEW_EXPORT StateMachineScene : public AbstractScene
 
 public:
     explicit StateMachineScene(QQuickItem *parent = nullptr);
-    ~StateMachineScene();
+    ~StateMachineScene() override;
 
     StateModel *stateModel() const;
     void setModel(QAbstractItemModel *model) override;

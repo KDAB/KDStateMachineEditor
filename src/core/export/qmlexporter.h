@@ -31,7 +31,7 @@ class KDSME_CORE_EXPORT QmlExporter : public AbstractExporter
 public:
     explicit QmlExporter(QByteArray *array);
     explicit QmlExporter(QIODevice *device);
-    virtual ~QmlExporter();
+    ~QmlExporter() override;
 
     int indent() const;
     void setIndent(int indent);

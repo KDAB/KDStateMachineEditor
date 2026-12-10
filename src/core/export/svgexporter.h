@@ -30,7 +30,7 @@ class KDSME_CORE_EXPORT SvgExporter : public AbstractExporter
 {
 public:
     explicit SvgExporter(QIODevice *ioDevice);
-    ~SvgExporter();
+    ~SvgExporter() override;
 
     bool exportMachine(StateMachine *machine) override;
 

@@ -32,7 +32,7 @@ class KDSME_CORE_EXPORT ScxmlExporter : public AbstractExporter
 public:
     explicit ScxmlExporter(QByteArray *array);
     explicit ScxmlExporter(QIODevice *device);
-    virtual ~ScxmlExporter();
+    ~ScxmlExporter() override;
 
     /**
      * Exports state machine @p machine in SCXML format

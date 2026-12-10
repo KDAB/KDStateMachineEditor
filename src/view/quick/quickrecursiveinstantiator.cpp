@@ -33,7 +33,7 @@ QuickRecursiveInstantiator::QuickRecursiveInstantiator(QQuickItem *parent)
 {
 }
 
-QList<QObject *> QuickRecursiveInstantiator::rootItems() const
+const QList<QObject *> &QuickRecursiveInstantiator::rootItems() const
 {
     return m_rootItems;
 }

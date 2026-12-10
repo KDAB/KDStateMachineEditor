@@ -84,7 +84,7 @@ QuickGeometryItem::QuickGeometryItem(QObject *parent)
 {
 }
 
-QList<qreal> QuickGeometryItem::vertexData() const
+const QList<qreal> &QuickGeometryItem::vertexData() const
 {
     return m_vertexData;
 }

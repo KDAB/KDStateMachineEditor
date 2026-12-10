@@ -110,7 +110,7 @@ QVector<QPair<const char *, const char *>> attributesForState(const State *state
 bool isAncestorCollapsed(const State *current)
 {
     while (current) {
-        auto parent = current->parentState();
+        const auto *parent = current->parentState();
         if (parent && !parent->isExpanded())
             return true;
 
@@ -332,7 +332,7 @@ void GraphvizLayouterBackend::Private::importState(State *state, Agnode_t *node)
 
     IF_DEBUG(qCDebug(KDSME_CORE) << "before" << state->label() << *state << node);
 
-    // cppcheck-suppress-begin cstyleCast
+    // cppcheck-suppress-begin dangerousTypeCast
     // Fetch the X coordinate, apply the DPI conversion rate (actual DPI / 72, used by dot)
     const qreal x = ND_coord(node).x * TO_DOT_DPI_RATIO;
 
@@ -343,7 +343,7 @@ void GraphvizLayouterBackend::Private::importState(State *state, Agnode_t *node)
 
     state->setWidth(ND_width(node) * DISPLAY_DPI);
     state->setHeight(ND_height(node) * DISPLAY_DPI);
-    // cppcheck-suppress-end cstyleCast
+    // cppcheck-suppress-end dangerousTypeCast
 
     const QPointF absolutePos = QPointF(x - state->width() / 2, y - state->height() / 2);
     if (m_layoutMode == RecursiveMode) {
@@ -388,8 +388,8 @@ void GraphvizLayouterBackend::Private::importTransition(Transition *transition, 
     // transform to local coordinate system, set position offset
     const QPainterPath path = pathForEdge(edge);
     const QRectF labelRect = labelRectForEdge(edge);
-    const QRectF boundingRect = labelRect.united(path.boundingRect());
-    const QPointF absolutePos = boundingRect.topLeft();
+    const QRectF transitionRect = labelRect.united(path.boundingRect());
+    const QPointF absolutePos = transitionRect.topLeft();
     Q_ASSERT(transition->parentElement());
     if (m_layoutMode == RecursiveMode) {
         const QPointF relativePos = absolutePos - transition->parentElement()->absolutePos();
@@ -453,18 +453,18 @@ void GraphvizLayouterBackend::Private::closeLayout()
 
 QRectF GraphvizLayouterBackend::Private::boundingRectForGraph(Agraph_t *graph) const
 {
-    // cppcheck-suppress-begin cstyleCast
+    // cppcheck-suppress-begin dangerousTypeCast
     const qreal left = GD_bb(graph).LL.x * TO_DOT_DPI_RATIO;
     const qreal top = (GD_bb(m_graph).UR.y - GD_bb(graph).LL.y) * TO_DOT_DPI_RATIO;
     const qreal right = GD_bb(graph).UR.x * TO_DOT_DPI_RATIO;
     const qreal bottom = (GD_bb(m_graph).UR.y - GD_bb(graph).UR.y) * TO_DOT_DPI_RATIO;
-    // cppcheck-suppress-end cstyleCast
+    // cppcheck-suppress-end dangerousTypeCast
     return QRectF(left, top, right - left, bottom - top).normalized();
 }
 
 QRectF GraphvizLayouterBackend::Private::labelRectForEdge(Agedge_t *edge) const
 {
-    // cppcheck-suppress-begin cstyleCast
+    // cppcheck-suppress-begin dangerousTypeCast
     if (!ED_label(edge))
         return QRectF();
 
@@ -477,7 +477,7 @@ QRectF GraphvizLayouterBackend::Private::labelRectForEdge(Agedge_t *edge) const
         ((GD_bb(m_graph).UR.y - posy) - ED_label(edge)->dimen.y / 2.0) * TO_DOT_DPI_RATIO,
         ED_label(edge)->dimen.x * TO_DOT_DPI_RATIO,
         ED_label(edge)->dimen.y * TO_DOT_DPI_RATIO);
-    // cppcheck-suppress-end cstyleCast
+    // cppcheck-suppress-end dangerousTypeCast
     return labelBoundingRect;
 }
 
@@ -487,7 +487,7 @@ QPainterPath GraphvizLayouterBackend::Private::pathForEdge(Agedge_t *edge) const
     // Calculate the path from the spline (only one spline, as the graph is strict.
     // If it wasn't, we would have to iterate over the first list too)
     // Calculate the path from the spline (only one as the graph is strict)
-    // cppcheck-suppress-begin cstyleCast
+    // cppcheck-suppress-begin dangerousTypeCast
     if (ED_spl(edge) && (ED_spl(edge)->list != nullptr) && (ED_spl(edge)->list->size % 3 == 1)) {
         // If there is a starting point, draw a line from it to the first curve point
         if (ED_spl(edge)->list->sflag) {
@@ -516,7 +516,7 @@ QPainterPath GraphvizLayouterBackend::Private::pathForEdge(Agedge_t *edge) const
                         (GD_bb(m_graph).UR.y - ED_spl(edge)->list->ep.y) * TO_DOT_DPI_RATIO);
         }
     }
-    // cppcheck-suppress-end cstyleCast
+    // cppcheck-suppress-end dangerousTypeCast
 
     return path;
 }

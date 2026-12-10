@@ -28,7 +28,7 @@ class ObjectTreeModelPrivate
     {
     }
 
-    Q_DECLARE_PUBLIC(ObjectTreeModel)
+    Q_DECLARE_PUBLIC(ObjectTreeModel) // cppcheck-suppress functionStatic
     ObjectTreeModel *const q_ptr;
     QList<QObject *> m_rootObjects;
 
@@ -142,7 +142,7 @@ ObjectTreeModel::ReparentOperation::ReparentOperation(ObjectTreeModel *model, QO
 
     if (m_model) {
         const QModelIndex indexObj = m_model->indexForObject(object);
-        QObject *parentObj = object->parent(); // cppcheck-suppress constVariablePointer
+        QObject *parentObj = object->parent();
         const QModelIndex parentIndex = m_model->indexForObject(parentObj);
         const QModelIndex destinationParentIndex = m_model->indexForObject(newParent);
         Q_ASSERT(destinationParentIndex.isValid());

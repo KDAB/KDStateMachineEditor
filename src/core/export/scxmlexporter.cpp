@@ -136,7 +136,7 @@ bool ScxmlExporter::Private::writeStateInner(State *state)
         m_writer.writeAttribute(QStringLiteral("id"), state->label());
     }
 
-    if (State *initial = ElementUtil::findInitialState(state)) {
+    if (const State *initial = ElementUtil::findInitialState(state)) {
         if (initial->label().isEmpty()) {
             q->setErrorString(QStringLiteral("Encountered empty label for state: %1").arg(ObjectHelper::displayString(initial)));
             return false;

@@ -100,7 +100,7 @@ public:
     {
         return m_entries.last();
     }
-    inline QList<T> entries() const
+    inline QList<T> entries() const // cppcheck-suppress returnByReference
     {
         return m_entries;
     }
