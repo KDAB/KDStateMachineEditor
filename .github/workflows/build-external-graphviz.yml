@@ -64,7 +64,7 @@ jobs:
       - name: Configure project
         run: >
           cmake -S . -B ./build -G Ninja
-          --warn-uninitialized -Werror=dev
+          --warn-uninitialized -Werror=dev -Wno-error=non-target-directive
           -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
           -DCMAKE_OSX_ARCHITECTURES="arm64"
           -DBUILD_TESTING=${{ matrix.build_type == 'Debug' }}
