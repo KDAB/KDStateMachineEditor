@@ -62,7 +62,7 @@ public:
 
     explicit QuickGeometryItem(QObject *parent = nullptr);
 
-    QList<qreal> vertexData() const;
+    const QList<qreal> &vertexData() const;
     void setVertexData(const QList<qreal> &vertexData);
 
     VertexDataType vertexDataType() const;

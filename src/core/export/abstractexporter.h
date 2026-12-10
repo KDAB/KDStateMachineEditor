@@ -42,7 +42,7 @@ public:
     /**
      * Returns a human readable description of the last error that occurred.
      */
-    QString errorString() const;
+    QString errorString() const; // cppcheck-suppress returnByReference
 
 protected:
     /**

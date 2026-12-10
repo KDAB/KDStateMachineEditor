@@ -44,7 +44,7 @@ public:
 
     QObject *itemForIndex(const QModelIndex &index) const override;
 
-    QList<QObject *> rootItems() const;
+    const QList<QObject *> &rootItems() const;
 
 private Q_SLOTS:
     void modelReset();

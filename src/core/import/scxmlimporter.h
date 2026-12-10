@@ -33,7 +33,7 @@ class KDSME_CORE_EXPORT ScxmlImporter : public AbstractImporter
 {
 public:
     explicit ScxmlImporter(const QByteArray &data);
-    virtual ~ScxmlImporter();
+    ~ScxmlImporter() override;
 
     StateMachine *import() override;
 
