@@ -45,6 +45,11 @@ if(KDSME_INTERNAL_GRAPHVIZ)
             OFF
             CACHE STRING "Support HTML-like labels through expat" FORCE
         )
+        # On Windows zlib comes from graphviz's vcpkg bundle, whose DLL we neither ship nor put on PATH
+        set(WITH_ZLIB
+            OFF
+            CACHE STRING "Support raster image compression through zlib" FORCE
+        )
 
         # cmake-lint: disable=C0301
         if(WIN32)
