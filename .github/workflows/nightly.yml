@@ -22,6 +22,8 @@ jobs:
           - name: clang-tidy
             qt_version: 6.9.0
             qt_modules: qtscxml
+            apt_pgks:
+              - libgraphviz-dev
 
           - name: clazy
             qt_version: 6.9.0
@@ -29,6 +31,7 @@ jobs:
             apt_pgks:
               - clazy
               - cppcheck
+              - libgraphviz-dev
 
     steps:
       - name: Install Qt ${{ matrix.config.qt_version }} with options and default aqtversion

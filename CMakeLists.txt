@@ -228,10 +228,10 @@ set(INSTALL_TARGETS_DEFAULT_ARGS
 )
 
 set(GRAPHVIZ_MIN_VERSION "2.30.1")
-find_package(Graphviz)
+find_package(Graphviz REQUIRED)
 set_package_properties(
     Graphviz PROPERTIES
-    TYPE RECOMMENDED
+    TYPE REQUIRED
     DESCRIPTION "Graph visualization software"
     PURPOSE "Needed for automatic layout of state charts"
     URL "https://www.graphviz.org/"

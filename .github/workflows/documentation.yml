@@ -30,7 +30,7 @@ jobs:
       - name: Install Dependencies on Linux
         run: |
           sudo apt update -qq
-          sudo apt install -y doxygen graphviz
+          sudo apt install -y doxygen graphviz libgraphviz-dev
 
       - name: Install Qt
         uses: jurplel/install-qt-action@v4

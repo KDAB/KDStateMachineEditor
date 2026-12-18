@@ -47,6 +47,13 @@ jobs:
           sudo apt update -qq
           sudo apt install -y doxygen libgraphviz-dev
 
+      - name: Install Dependencies on Windows
+        if: ${{ runner.os == 'Windows' }}
+        run: |
+          choco install -y graphviz
+          Add-Content $env:GITHUB_ENV "GRAPHVIZ_ROOT=C:\Program Files\Graphviz"
+          Add-Content $env:GITHUB_PATH "C:\Program Files\Graphviz\bin"
+
       - name: Install Dependencies on macOS
         if: ${{ runner.os == 'macOS' }}
         run: brew install graphviz
