@@ -1,3 +1,10 @@
+Version 2.1.1:
+--------------
+ * Graphviz is now required and always taken from the system. The bundled
+   Graphviz submodule was removed, along with the KDSME_INTERNAL_GRAPHVIZ and
+   KDSME_STATIC_GRAPHVIZ CMake options. Applications now have to ship the
+   Graphviz libraries.
+
 Version 2.1.0:
 --------------
  * KDStateMachineEditor now looks for Qt6 by default, rather than Qt5. If your Qt5
