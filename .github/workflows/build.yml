@@ -34,6 +34,8 @@ jobs:
           - qt_version: 5.15.2
             qt_arch: win64_msvc2019_64
             macos_architectures: "x86_64"
+            # Qt 5.15.2 headers use stdext::make_checked_array_iterator, which MSVC 14.52's STL no longer has
+            msvc_toolset: "14.44"
           - qt_version: 6.6.2
             qt_modules: qtscxml
             qt_arch: win64_msvc2019_64
@@ -86,6 +88,7 @@ jobs:
         if: ${{ runner.os == 'Windows' }}
         with:
           arch: x64
+          toolset: ${{ matrix.config.msvc_toolset }}
 
       - name: Checkout sources
         uses: actions/checkout@v4
