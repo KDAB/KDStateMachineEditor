@@ -88,6 +88,9 @@ target_link_libraries(
 
 if(NOT KDSME_INTERNAL_GRAPHVIZ)
     target_include_directories(kdstatemachineeditor_core PRIVATE ${GRAPHVIZ_INCLUDE_DIR})
+    if(WIN32)
+        target_compile_definitions(kdstatemachineeditor_core PRIVATE GVDLL)
+    endif()
 endif()
 
 set_target_properties(
