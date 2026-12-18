@@ -28,11 +28,7 @@
 #include "util/objecthelper.h"
 
 #include <graphviz/gvc.h>
-#ifdef WITH_CGRAPH
 #include <graphviz/cgraph.h>
-#else
-#include <graphviz/graph.h>
-#endif
 
 #include "debug.h"
 
@@ -409,11 +405,7 @@ void GraphvizLayouterBackend::Private::openContext(const QString &id)
     m_elementToDummyNodeMap.clear();
     m_elementToPointerMap.clear();
 
-#ifdef WITH_CGRAPH
     m_graph = _agopen(id, Agdirected, &AgDefaultDisc);
-#else
-    m_graph = _agopen(id, AGDIGRAPH);
-#endif
 
     // modify settings
     if (m_layoutMode == RecursiveMode) {

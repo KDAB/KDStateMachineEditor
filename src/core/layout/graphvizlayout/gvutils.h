@@ -27,11 +27,7 @@ namespace KDSME {
 namespace GVUtils {
 
 /// The agopen method for opening a graph
-#ifdef WITH_CGRAPH
 extern Agraph_t *_agopen(const QString &name, Agdesc_t kind, Agdisc_t *disc);
-#else
-extern Agraph_t *_agopen(const QString &name, int kind);
-#endif
 
 /// Add an alternative value parameter to the method for getting an object's attribute
 QString _agget(void *object, const QString &attr, const QString &alt = QString());
@@ -43,9 +39,7 @@ Agsym_t *_agedgeattr(Agraph_t *object, const QString &attr,
 
 int _gvLayout(GVC_t *gvc, graph_t *g, const char *engine);
 
-#ifdef WITH_CGRAPH
 void *_agbindrec(void *obj, const char *name, unsigned int size, int move_to_front);
-#endif
 
 Agnode_t *_agnode(Agraph_t *graph, const QString &attr, bool create = true);
 Agedge_t *_agedge(Agraph_t *graph, Agnode_t *tail, Agnode_t *head,
