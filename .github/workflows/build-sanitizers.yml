@@ -29,11 +29,6 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v7
 
-      - name: Checkout sources
-        uses: actions/checkout@v7
-        with:
-          submodules: recursive
-
       - name: Setup Sanitized Qt
         uses: KDABLabs/sanitized-qt-action@v1
         with:
@@ -42,7 +37,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          sudo apt install libwayland-dev wayland-protocols -y
+          sudo apt install libwayland-dev wayland-protocols libgraphviz-dev -y
 
       - name: Configure project
         run: >

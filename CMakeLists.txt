@@ -17,17 +17,6 @@
 # Pass the following variables to cmake to control the build:
 # (See INSTALL.txt for more information)
 #
-# -DKDSME_INTERNAL_GRAPHVIZ=[true|false]
-#  Allow to build with an external Graphviz install.
-#  We build with our internal graphviz sub-module but someone might want to
-#  build against distro package, which is not recommended and probably broken.
-#  Default=true
-#
-# -KDSME_STATIC_GRAPHVIZ=[true|false]
-#  Allow the internal Graphviz build to be statically.
-#  Currently shared graphviz builds on Windows have link issues.
-#  Default=true
-#
 # -DKDSME_DOCS=[true|false]
 #  Build the documentation. Documentation is never built when cross-compiling.
 #  Default=true
@@ -217,39 +206,15 @@ set(INSTALL_TARGETS_DEFAULT_ARGS
     "/Applications/Qt${QT_VERSION_MAJOR}"
 )
 
-option(KDSME_INTERNAL_GRAPHVIZ "Enable internal build of external project Graphviz" ON)
-renamed_option(WITH_INTERNAL_GRAPHVIZ KDSME_INTERNAL_GRAPHVIZ)
-add_feature_info("Internal build of Graphviz" KDSME_INTERNAL_GRAPHVIZ "disable with KDSME_INTERNAL_GRAPHVIZ=OFF")
-
-if(KDSME_INTERNAL_GRAPHVIZ)
-    option(KDSME_STATIC_GRAPHVIZ "Enable static build of Graphviz when internally building" ON)
-    renamed_option(WITH_STATIC_GRAPHVIZ KDSME_STATIC_GRAPHVIZ)
-    add_feature_info(
-        "Statically build Graphviz for internal builds" KDSME_INTERNAL_GRAPHVIZ
-        "disable with KDSME_STATIC_GRAPHVIZ=OFF"
-    )
-    set(GRAPHVIZ_FOUND ON)
-
-    include_directories(${PROJECT_SOURCE_DIR}/src/fwd_headers)
-    include_directories(${PROJECT_SOURCE_DIR}/3rdparty/graphviz/lib/common)
-    include_directories(${PROJECT_SOURCE_DIR}/3rdparty/graphviz/lib/gvc)
-    include_directories(${PROJECT_SOURCE_DIR}/3rdparty/graphviz/lib/pathplan)
-    include_directories(${PROJECT_SOURCE_DIR}/3rdparty/graphviz/lib/cgraph)
-    include_directories(${PROJECT_SOURCE_DIR}/3rdparty/graphviz/lib/cdt)
-else()
-    # search for External Graphviz installation, NOT SUPPORTED anymore
-    set(GRAPHVIZ_MIN_VERSION "2.30.1")
-    find_package(Graphviz)
-    set_package_properties(
-        Graphviz PROPERTIES
-        TYPE RECOMMENDED
-        DESCRIPTION "Graph visualization software"
-        PURPOSE "Needed for automatic layout of state charts"
-        URL "https://www.graphviz.org/"
-    )
-endif()
-
-add_subdirectory(3rdparty EXCLUDE_FROM_ALL)
+set(GRAPHVIZ_MIN_VERSION "2.30.1")
+find_package(Graphviz)
+set_package_properties(
+    Graphviz PROPERTIES
+    TYPE RECOMMENDED
+    DESCRIPTION "Graph visualization software"
+    PURPOSE "Needed for automatic layout of state charts"
+    URL "https://www.graphviz.org/"
+)
 
 #
 # Compiler & linker settings
