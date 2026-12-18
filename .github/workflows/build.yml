@@ -39,7 +39,7 @@ jobs:
             qt_modules: qtscxml
             qt_arch: win64_msvc2019_64
             macos_architectures: "arm64"
-          - qt_version: 6.9.0 # Bump to latest freely
+          - qt_version: 6.9.3 # Bump to latest freely
             qt_modules: qtscxml
             qt_arch: win64_msvc2022_64
             macos_architectures: "arm64"
@@ -50,6 +50,13 @@ jobs:
               qt_version: 5.15.2
               qt_arch: win64_msvc2019_64
               msvc_toolset: "14.44"
+          # Qt 6.6 links the AGL framework, which current macOS SDKs no longer ship
+          - os: macos-latest
+            config:
+              qt_version: 6.6.2
+              qt_modules: qtscxml
+              qt_arch: win64_msvc2019_64
+              macos_architectures: "arm64"
     steps:
       - name: Install Dependencies on Linux
         if: ${{ runner.os == 'Linux' }}
