@@ -8,9 +8,11 @@ on:
   push:
     branches:
       - master
+      - "2.1"
   pull_request:
     branches:
       - master
+      - "2.1"
 
 jobs:
   build:
