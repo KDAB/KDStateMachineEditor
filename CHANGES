@@ -1,3 +1,11 @@
+Version 2.4.0:
+--------------
+* Graphviz is no longer bundled; build against the system Graphviz instead.
+  Graphviz is now required at configure time.
+* Removed the KDSME_INTERNAL_GRAPHVIZ and KDSME_STATIC_GRAPHVIZ CMake options.
+* Fix linking against a shared Graphviz on Windows.
+* FindGraphviz: honour GRAPHVIZ_ROOT on all platforms.
+
 Version 2.3.2:
 --------------
 * Bump to Graphviz 16.1.3
