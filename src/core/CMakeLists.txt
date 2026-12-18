@@ -72,9 +72,6 @@ if(GRAPHVIZ_FOUND)
         layout/graphvizlayout/gvutils.cpp
         layout/graphvizlayout/gvutils.h
     )
-    if(KDSME_STATIC_GRAPHVIZ)
-        list(APPEND LIB_SRCS layout/graphvizlayout/graphviz_staticbuild.c)
-    endif()
 endif()
 
 add_library(kdstatemachineeditor_core ${LIB_SRCS})
@@ -87,10 +84,6 @@ target_link_libraries(
 
 if(KDSME_QT6)
     target_link_libraries(kdstatemachineeditor_core PRIVATE Qt6::StateMachine)
-endif()
-
-if(NOT KDSME_INTERNAL_GRAPHVIZ)
-    target_include_directories(kdstatemachineeditor_core PRIVATE ${GRAPHVIZ_INCLUDE_DIR})
 endif()
 
 set_target_properties(
@@ -114,15 +107,8 @@ endif()
 
 generate_export_header(kdstatemachineeditor_core EXPORT_FILE_NAME kdsme_core_export.h BASE_NAME KDSME_CORE)
 
-if(KDSME_INTERNAL_GRAPHVIZ)
-    set(GRAPHVIZ_GVC_LIBRARY gvc)
-    set(GRAPHVIZ_CGRAPH_LIBRARY cgraph)
-    if(NOT GRAPHVIZ_PLUGIN_DOT_LAYOUT_LIBRARY)
-        set(GRAPHVIZ_PLUGIN_DOT_LAYOUT_LIBRARY gvplugin_dot_layout)
-    endif()
-endif()
-
 if(GRAPHVIZ_FOUND)
+    target_include_directories(kdstatemachineeditor_core PRIVATE ${GRAPHVIZ_INCLUDE_DIR})
     target_link_libraries(
         kdstatemachineeditor_core PRIVATE ${GRAPHVIZ_CGRAPH_LIBRARY} ${GRAPHVIZ_GVC_LIBRARY}
                                           ${GRAPHVIZ_PLUGIN_DOT_LAYOUT_LIBRARY}
@@ -140,20 +126,6 @@ target_include_directories(
 
 set_target_properties(kdstatemachineeditor_core PROPERTIES OUTPUT_NAME "kdstatemachineeditor_core${KDSME_LIBRARY_QTID}")
 
-if(KDSME_INTERNAL_GRAPHVIZ)
-    install(
-        TARGETS gvc cgraph cdt gvplugin_dot_layout dotgen util
-        EXPORT KDSME_TARGETS
-        ${INSTALL_TARGETS_DEFAULT_ARGS}
-    )
-    if(KDSME_STATIC_GRAPHVIZ)
-        install(
-            TARGETS common pack ortho pathplan label xdot
-            EXPORT KDSME_TARGETS
-            ${INSTALL_TARGETS_DEFAULT_ARGS}
-        )
-    endif()
-endif()
 install(
     TARGETS kdstatemachineeditor_core
     EXPORT KDSME_TARGETS
