@@ -13,11 +13,12 @@ To build a debug version pass -DCMAKE_BUILD_TYPE=Debug to cmake.
 To build this library you will need:
  - CMake 3.3
  - Qt 5.3 or higher
+ - Graphviz (https://www.graphviz.org), for the automatic layout of state charts
 
 Also note that Qt6 builds require a C++17 compliant compiler,
 whereas Qt5 builds can get by with C++11 compliance.
 
-Optional FOSS packages (eg. Graphviz, etc) provide extra functionality.
+Optional FOSS packages (eg. Qt SCXML, etc) provide extra functionality.
 See the "Optional Dependencies" section below for more details.
 
 Building on Unix with gcc or clang:
@@ -56,20 +57,22 @@ or for Qt6
 
     find_package(KDSME-qt6 CONFIG REQUIRED)
 
-== Optional Dependencies ==
-The KDAB State Machine Editor Library relies on optional (FOSS) dependencies
-to provide some of its functionality.  For example, you'll need the Graphviz
-visualization software (https://www.graphviz.org) for the state chart automatic
-layout feature.
+== Graphviz ==
+Graphviz is linked dynamically, so applications using this library have to
+ship the Graphviz libraries too.
 
 On some systems you may need to tell the buildsystem where to find the graphviz
 installation by setting the GRAPHVIZ_ROOT environment variable.  For example,
 on Windows you might want set "GRAPHVIZ_ROOT=C:\Program Files\Graphviz".
+
+== Optional Dependencies ==
+The KDAB State Machine Editor Library relies on optional (FOSS) dependencies
+to provide some of its functionality.
 
 When you run cmake it will inform you about missing dependencies.
 
 You can also force CMake to ignore any or all of the optional dependencies
 by passing the option -DCMAKE_DISABLE_FIND_PACKAGE_<PACKAGE>=True.
 For instance:
-# tell cmake to ignore Graphiz
-  % cmake -DCMAKE_DISABLE_FIND_PACKAGE_Graphviz=True
+# tell cmake to ignore Doxygen
+  % cmake -DCMAKE_DISABLE_FIND_PACKAGE_Doxygen=True
