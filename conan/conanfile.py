@@ -54,7 +54,6 @@ class KDStateMachineEditorConan(ConanFile):
 
     def build(self):
         self.cmake = CMake(self)
-        self.cmake.definitions["KDSME_INTERNAL_GRAPHVIZ"] = True
         self.cmake.definitions["KDSME_EXAMPLES"] = self.options.build_examples
         self.cmake.definitions["KDSME_DOCS"] = self.options.build_docs
         self.cmake.definitions["BUILD_TESTING"] = self.options.build_tests

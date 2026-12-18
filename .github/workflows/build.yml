@@ -31,17 +31,25 @@ jobs:
         config:
           - qt_version: 6.9.3
             qt_modules: qtscxml qtremoteobjects
-            macos_architectures: "x86_64;arm64"
+            # Homebrew's Graphviz is arm64-only
+            macos_architectures: "arm64"
     steps:
       - name: Install Dependencies on Linux
         if: ${{ runner.os == 'Linux' }}
         run: |
           sudo apt update -qq
-          sudo apt install -y doxygen
+          sudo apt install -y doxygen libgraphviz-dev
+
+      - name: Install Dependencies on Windows
+        if: ${{ runner.os == 'Windows' }}
+        run: |
+          choco install -y graphviz
+          Add-Content $env:GITHUB_ENV "GRAPHVIZ_ROOT=C:\Program Files\Graphviz"
+          Add-Content $env:GITHUB_PATH "C:\Program Files\Graphviz\bin"
 
       - name: Install Dependencies on macOS
         if: ${{ runner.os == 'macOS' }}
-        run: brew install bison
+        run: brew install graphviz
 
       - name: Install Qt ${{ matrix.config.qt_version }} with options and default aqtversion (Linux/macOS)
         uses: jurplel/install-qt-action@v4
@@ -54,10 +62,6 @@ jobs:
       - name: Install ninja-build tool (must be after Qt due PATH changes)
         uses: turtlesec-no/get-ninja@main
 
-      - name: Add Bison to PATH (must be after Qt due PATH changes)
-        if: ${{ runner.os == 'macOS' }}
-        run: echo "/opt/homebrew/opt/bison/bin" >> $GITHUB_PATH
-
       - uses: TheMrMilchmann/setup-msvc-dev@v4
         if: ${{ runner.os == 'Windows' }}
         with:
@@ -65,8 +69,6 @@ jobs:
 
       - name: Checkout sources
         uses: actions/checkout@v7
-        with:
-          submodules: recursive
 
       # Fixes build on windows
       - name: Remove Strawberry from PATH

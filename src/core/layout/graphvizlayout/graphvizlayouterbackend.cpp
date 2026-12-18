@@ -402,12 +402,6 @@ void GraphvizLayouterBackend::Private::importTransition(Transition *transition, 
     IF_DEBUG(qCDebug(KDSME_CORE) << "after" << transition << edge);
 }
 
-extern "C" {
-#if KDSME_STATIC_GRAPHVIZ
-GVC_t *gvContextWithStaticPlugins();
-#endif
-}
-
 void GraphvizLayouterBackend::Private::openContext(const QString &id)
 {
     const LocaleLocker _;
@@ -527,7 +521,7 @@ Agnode_t *GraphvizLayouterBackend::Private::agnodeForState(State *state) const
     return static_cast<Agnode_t *>(m_elementToPointerMap.value(state));
 }
 
-#if !KDSME_STATIC_GRAPHVIZ && !defined(Q_OS_WINDOWS)
+#if !defined(Q_OS_WINDOWS)
 extern "C" {
 
 extern gvplugin_library_t gvplugin_dot_layout_LTX_library;
@@ -543,9 +537,7 @@ GraphvizLayouterBackend::GraphvizLayouterBackend()
     : d(new Private)
 {
     // create context
-#if KDSME_STATIC_GRAPHVIZ
-    d->m_context = gvContextWithStaticPlugins();
-#elif !defined(Q_OS_WINDOWS)
+#if !defined(Q_OS_WINDOWS)
     d->m_context = gvContextPlugins(lt_preloaded_symbols, 1);
 #else
     d->m_context = gvContext();
