@@ -109,6 +109,9 @@ generate_export_header(kdstatemachineeditor_core EXPORT_FILE_NAME kdsme_core_exp
 
 if(GRAPHVIZ_FOUND)
     target_include_directories(kdstatemachineeditor_core PRIVATE ${GRAPHVIZ_INCLUDE_DIR})
+    if(WIN32)
+        target_compile_definitions(kdstatemachineeditor_core PRIVATE GVDLL)
+    endif()
     target_link_libraries(
         kdstatemachineeditor_core PRIVATE ${GRAPHVIZ_CGRAPH_LIBRARY} ${GRAPHVIZ_GVC_LIBRARY}
                                           ${GRAPHVIZ_PLUGIN_DOT_LAYOUT_LIBRARY}
