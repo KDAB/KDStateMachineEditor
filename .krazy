@@ -11,8 +11,6 @@ EXCLUDE strings,explicit,normalize,passbyvalue,operators,nullstrcompare,nullstra
 #exclude more checks
 EXCLUDE style
 
-#no need to check 3rdparty stuff
-SKIP /3rdparty/graphviz
 #nor examples
 SKIP /examples/
 #nor Digia'stuff
