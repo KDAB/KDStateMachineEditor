@@ -33,17 +33,23 @@ jobs:
         config:
           - qt_version: 5.15.2
             qt_arch: win64_msvc2019_64
-            macos_architectures: "x86_64"
             # Qt 5.15.2 headers use stdext::make_checked_array_iterator, which MSVC 14.52's STL no longer has
             msvc_toolset: "14.44"
           - qt_version: 6.6.2
             qt_modules: qtscxml
             qt_arch: win64_msvc2019_64
-            macos_architectures: "x86_64;arm64"
+            macos_architectures: "arm64"
           - qt_version: 6.9.0 # Bump to latest freely
             qt_modules: qtscxml
             qt_arch: win64_msvc2022_64
-            macos_architectures: "x86_64;arm64"
+            macos_architectures: "arm64"
+        exclude:
+          # Homebrew's Graphviz is arm64-only and Qt 5.15.2 has no arm64 macOS build
+          - os: macos-latest
+            config:
+              qt_version: 5.15.2
+              qt_arch: win64_msvc2019_64
+              msvc_toolset: "14.44"
     steps:
       - name: Install Dependencies on Linux
         if: ${{ runner.os == 'Linux' }}
