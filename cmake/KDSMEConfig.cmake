@@ -17,5 +17,6 @@ include(CMakeFindDependencyMacro)
 find_dependency(Qt@QT_VERSION_MAJOR@Widgets)
 find_dependency(Qt@QT_VERSION_MAJOR@Quick)
 find_dependency(Qt@QT_VERSION_MAJOR@QuickWidgets)
+find_dependency(Qt@QT_VERSION_MAJOR@ COMPONENTS @KDSME_QT_COMPONENTS@)
 
 include("${CMAKE_CURRENT_LIST_DIR}/KDSME@KDSME_LIBRARY_QTID@Targets.cmake")

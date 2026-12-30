@@ -122,6 +122,7 @@ set(build_iface_dirs
 target_include_directories(
     kdstatemachineeditor_core PUBLIC "$<BUILD_INTERFACE:${build_iface_dirs}>"
                                      $<INSTALL_INTERFACE:${INCLUDE_INSTALL_ROOT}>
+                                     $<INSTALL_INTERFACE:${INCLUDE_INSTALL_DIR}/core>
 )
 
 set_target_properties(kdstatemachineeditor_core PROPERTIES OUTPUT_NAME "kdstatemachineeditor_core${KDSME_LIBRARY_QTID}")
