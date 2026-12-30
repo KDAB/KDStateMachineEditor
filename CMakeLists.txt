@@ -324,6 +324,17 @@ endif()
 set(CONFIG_DIR "KDSME${KDSME_LIBRARY_QTID}")
 set(CMAKECONFIG_INSTALL_DIR ${LIB_INSTALL_DIR}/cmake/${CONFIG_DIR})
 
+set(KDSME_QT_COMPONENTS StateMachine)
+if(TARGET Qt${QT_VERSION_MAJOR}::GuiPrivate)
+    list(APPEND KDSME_QT_COMPONENTS GuiPrivate)
+endif()
+if(TARGET Qt${QT_VERSION_MAJOR}::RemoteObjects)
+    list(APPEND KDSME_QT_COMPONENTS RemoteObjects)
+endif()
+if(TARGET Qt${QT_VERSION_MAJOR}::Scxml)
+    list(APPEND KDSME_QT_COMPONENTS Scxml ScxmlPrivate)
+endif()
+
 # Generate library version files
 include(ECMSetupVersion)
 ecm_setup_version(
